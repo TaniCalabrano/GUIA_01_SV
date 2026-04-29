@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Descubre los Porcentajes! — 6° Básico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root {
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --orange: #ea580c;
+    --orange-light: #ffedd5;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --yellow: #ca8a04;
+    --yellow-light: #fef9c3;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --bg: #f0f9ff;
+    --text: #1e293b;
+    --card-bg: #ffffff;
+    --border-radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 20%, #bfdbfe 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #d9f99d 0%, transparent 40%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%);
+    color: white;
+    text-align: center;
+    padding: 48px 24px 56px;
+    clip-path: ellipse(100% 85% at 50% 0%);
+    margin-bottom: -20px;
+  }
+  header .emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.3);
+    margin-bottom: 8px;
+  }
+  header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 600;
+  }
+
+  /* NAVIGATION TABS */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px 16px 0;
+    flex-wrap: wrap;
+  }
+  nav button {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 10px 24px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .2s;
+    background: white;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  }
+  nav button.active, nav button:hover {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37,99,235,.35);
+  }
+  nav button.s2.active, nav button.s2:hover { background: var(--green); border-color: var(--green); box-shadow: 0 6px 16px rgba(22,163,74,.35); }
+  nav button.s3.active, nav button.s3:hover { background: var(--orange); border-color: var(--orange); box-shadow: 0 6px 16px rgba(234,88,12,.35); }
+
+  /* MAIN CONTAINER */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* SECTIONS */
+  section { display: none; }
+  section.active { display: block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.9rem;
+    color: var(--blue);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title.green { color: var(--green); }
+  .section-title.orange { color: var(--orange); }
+
+  /* CARDS */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    border-left: 6px solid var(--blue);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    border-radius: 0 0 0 100%;
+    background: var(--blue-light);
+    opacity: .5;
+  }
+  .card.green { border-left-color: var(--green); }
+  .card.green::before { background: var(--green-light); }
+  .card.orange { border-left-color: var(--orange); }
+  .card.orange::before { background: var(--orange-light); }
+  .card.purple { border-left-color: var(--purple); }
+  .card.purple::before { background: var(--purple-light); }
+  .card.yellow { border-left-color: var(--yellow); }
+  .card.yellow::before { background: var(--yellow-light); }
+
+  .card h2 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .card p, .card li {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #334155;
+  }
+  .card ul { padding-left: 20px; margin-top: 8px; }
+  .card ul li { margin-bottom: 4px; }
+
+  /* CALLOUT */
+  .callout {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-weight: 700;
+  }
+  .callout .icon { font-size: 1.5rem; flex-shrink: 0; }
+  .callout.blue { background: var(--blue-light); color: #1e3a8a; }
+  .callout.green { background: var(--green-light); color: #14532d; }
+  .callout.orange { background: var(--orange-light); color: #7c2d12; }
+  .callout.yellow { background: var(--yellow-light); color: #713f12; }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    color: white;
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-align: center;
+    margin: 16px 0;
+    box-shadow: 0 4px 20px rgba(37,99,235,.4);
+  }
+  .formula-box .katex { color: white; font-size: 1.2em; }
+  .formula-box p { margin-top: 8px; font-size: .9rem; opacity: .9; }
+
+  /* EXAMPLE BOX */
+  .example {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+  .example .label {
+    font-weight: 900;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  /* GRID FOR REPRESENTATIONS */
+  .grid-100 {
+    display: inline-grid;
+    grid-template-columns: repeat(10, 22px);
+    grid-template-rows: repeat(10, 22px);
+    gap: 1px;
+    background: #e2e8f0;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 3px;
+    margin: 12px 0;
+  }
+  .grid-100 .cell {
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 2px;
+    transition: background .1s;
+  }
+  .grid-100 .cell.filled-blue { background: #3b82f6; }
+  .grid-100 .cell.filled-green { background: #22c55e; }
+  .grid-100 .cell.filled-orange { background: #f97316; }
+  .grid-100 .cell.filled-red { background: #ef4444; }
+  .grid-100 .cell.filled-purple { background: #a855f7; }
+
+  /* REPRESENTATIONS ROW */
+  .repr-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+    margin: 8px 0;
+  }
+  .repr-card {
+    background: var(--blue-light);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .repr-card .label { font-size: .8rem; font-weight: 800; color: #1e40af; margin-bottom: 4px; }
+  .repr-card .value { font-size: 1.1rem; font-weight: 900; color: #1d4ed8; }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-num.green { background: var(--green); }
+  .step-num.orange { background: var(--orange); }
+
+  /* EXERCISES */
+  .exercise {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    border-top: 4px solid var(--green);
+  }
+  .exercise.orange { border-top-color: var(--orange); }
+  .exercise h3 { font-weight: 900; margin-bottom: 12px; font-size: 1.05rem; }
+
+  /* INPUT AREAS */
+  .answer-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .answer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .answer-field label { font-size: .8rem; font-weight: 800; color: #64748b; }
+  .answer-field input {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 8px;
+    width: 120px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .answer-field input:focus { border-color: var(--green); }
+  .answer-field input.correct { border-color: var(--green); background: var(--green-light); }
+  .answer-field input.wrong { border-color: var(--red); background: var(--red-light); }
+
+  /* BUTTONS */
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: .95rem;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-check { background: var(--green); color: white; }
+  .btn-check:hover { background: #15803d; transform: translateY(-1px); }
+  .btn-show { background: var(--blue-light); color: var(--blue); }
+  .btn-show:hover { background: var(--blue); color: white; }
+  .btn-orange { background: var(--orange); color: white; }
+  .btn-orange:hover { background: #c2410c; }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: none;
+    font-size: .95rem;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-light); color: #14532d; }
+  .feedback.bad { background: var(--red-light); color: #7f1d1d; }
+
+  /* PROBLEM SOLVING */
+  .problem-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.09);
+    border-left: 6px solid var(--orange);
+  }
+  .problem-header {
+    background: var(--orange-light);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .problem-header h3 { font-weight: 900; color: var(--orange); margin-bottom: 6px; }
+
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  @media (max-width: 500px) { .solution-grid { grid-template-columns: 1fr; } }
+
+  .solution-field {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .solution-field label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+  .solution-field textarea {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    width: 100%;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+  }
+  .solution-field textarea:focus { border-color: var(--orange); }
+  .solution-field.full { grid-column: 1 / -1; }
+
+  .reveal-answer {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    display: none;
+    border-left: 4px solid var(--orange);
+  }
+  .reveal-answer.show { display: block; }
+  .reveal-answer h4 { font-weight: 900; color: var(--orange); margin-bottom: 8px; }
+
+  /* CONCEPT TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: .95rem;
+  }
+  th {
+    background: var(--blue);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 800;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* PROGRESS BAR */
+  .progress-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+  .progress-bar-wrap {
+    flex: 1;
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width .5s;
+  }
+
+  /* SECTION BADGE */
+  .section-badge {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-size: .8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .section-badge.green { background: var(--green); }
+  .section-badge.orange { background: var(--orange); }
+
+  .katex-display { margin: 10px 0 !important; overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="emoji">🧮</span>
+  <h1>¡Domina los Porcentajes!</h1>
+  <p>Guía completa · 6° Básico · Matemáticas</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection(0, this)">📚 Sección 1: Teoría</button>
+  <button class="s2" onclick="showSection(1, this)">✏️ Sección 2: Ejercicios</button>
+  <button class="s3" onclick="showSection(2, this)">🔍 Sección 3: Problemas</button>
+</nav>
+
+<main>
+
+<!-- ===== SECCIÓN 1: TEORÍA ===== -->
+<section class="active" id="s1">
+  <div class="section-badge">Sección 1</div>
+  <div class="section-title">📚 Teoría: El Porcentaje</div>
+
+  <!-- Concepto -->
+  <div class="card blue">
+    <h2>¿Qué es el porcentaje?</h2>
+    <p>El <strong>porcentaje</strong> es una forma de expresar una parte de un total, tomando como referencia <strong>siempre 100</strong>. El símbolo que usamos es <strong>%</strong>.</p>
+    <div class="callout blue">
+      <span class="icon">💡</span>
+      <span>La palabra "por ciento" significa <em>de cada 100</em>. Si digo "25 por ciento", quiero decir <em>25 de cada 100 partes</em>.</span>
+    </div>
+    <div class="example">
+      <div class="label">📌 Ejemplo cotidiano</div>
+      <p>Si una prueba tiene 100 preguntas y respondiste 80 correctamente, tu nota fue de un <strong>80%</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Las 3 representaciones -->
+  <div class="card green">
+    <h2>Las 3 formas de representar un porcentaje</h2>
+    <p>Todo porcentaje puede escribirse de <strong>tres maneras distintas</strong>. Aquí está la clave:</p>
+
+    <div class="formula-box">
+      $$a\% = \frac{a}{100} = a \div 100$$
+    </div>
+
+    <p>Veamos un ejemplo completo con <strong>35%</strong>:</p>
+    <div class="repr-row">
+      <div class="repr-card">
+        <div class="label">Porcentaje</div>
+        <div class="value">35%</div>
+      </div>
+      <div class="repr-card">
+        <div class="label">Razón</div>
+        <div class="value">$\dfrac{35}{100}$</div>
+      </div>
+      <div class="repr-card">
+        <div class="label">Decimal</div>
+        <div class="value">0,35</div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <span class="icon">🔢</span>
+      <span>Para pasar de porcentaje a decimal: divide el número entre 100. <br>
+      $35 \div 100 = 0{,}35$</span>
+    </div>
+  </div>
+
+  <!-- Tabla de conversión -->
+  <div class="card yellow">
+    <h2>📊 Tabla de conversiones importantes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Porcentaje</th>
+          <th>Razón (fracción de 100)</th>
+          <th>Decimal</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1%</strong></td>
+          <td>$\dfrac{1}{100}$</td>
+          <td>0,01</td>
+          <td>1 de cada 100</td>
+        </tr>
+        <tr>
+          <td><strong>10%</strong></td>
+          <td>$\dfrac{10}{100}$</td>
+          <td>0,10</td>
+          <td>10 de cada 100 (1 décimo)</td>
+        </tr>
+        <tr>
+          <td><strong>25%</strong></td>
+          <td>$\dfrac{25}{100}$</td>
+          <td>0,25</td>
+          <td>La cuarta parte</td>
+        </tr>
+        <tr>
+          <td><strong>50%</strong></td>
+          <td>$\dfrac{50}{100}$</td>
+          <td>0,50</td>
+          <td>La mitad</td>
+        </tr>
+        <tr>
+          <td><strong>75%</strong></td>
+          <td>$\dfrac{75}{100}$</td>
+          <td>0,75</td>
+          <td>Tres cuartos</td>
+        </tr>
+        <tr>
+          <td><strong>100%</strong></td>
+          <td>$\dfrac{100}{100}$</td>
+          <td>1,00</td>
+          <td>El total completo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Representación pictórica -->
+  <div class="card purple">
+    <h2>🎨 Representación en la cuadrícula de 100</h2>
+    <p>Podemos representar cualquier porcentaje en una cuadrícula de <strong>10 × 10 = 100 celdas</strong>. Cada celda coloreada representa 1%.</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:32px; margin-top:16px; align-items:flex-start;">
+      <div>
+        <p style="font-weight:800; margin-bottom:6px; color:#7c3aed;">25% → Se colorean 25 celdas</p>
+        <div class="grid-100" id="grid25"></div>
+        <div class="repr-row" style="gap:10px; margin-top:8px;">
+          <div class="repr-card" style="background:var(--purple-light);">
+            <div class="label" style="color:#5b21b6;">Razón</div>
+            <div class="value" style="color:var(--purple);">$\frac{25}{100}$</div>
+          </div>
+          <div class="repr-card" style="background:var(--purple-light);">
+            <div class="label" style="color:#5b21b6;">Decimal</div>
+            <div class="value" style="color:var(--purple);">0,25</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-weight:800; margin-bottom:6px; color:#16a34a;">50% → Se colorean 50 celdas</p>
+        <div class="grid-100" id="grid50"></div>
+        <div class="repr-row" style="gap:10px; margin-top:8px;">
+          <div class="repr-card" style="background:var(--green-light);">
+            <div class="label" style="color:#14532d;">Razón</div>
+            <div class="value" style="color:var(--green);">$\frac{50}{100}$</div>
+          </div>
+          <div class="repr-card" style="background:var(--green-light);">
+            <div class="label" style="color:#14532d;">Decimal</div>
+            <div class="value" style="color:var(--green);">0,50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cómo calcular un porcentaje de una cantidad -->
+  <div class="card orange">
+    <h2>🧮 ¿Cómo calculo un porcentaje de una cantidad?</h2>
+    <p>Cuando quiero saber el porcentaje de una cantidad, sigo estos pasos:</p>
+    <div class="formula-box">
+      $$\text{Porcentaje de una cantidad} = \frac{a}{100} \cdot \text{Total}$$
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num orange">1</div>
+        <div><strong>Identifico el porcentaje</strong> y lo convierto en razón (denominador 100).</div>
+      </div>
+      <div class="step">
+        <div class="step-num orange">2</div>
+        <div><strong>Multiplico</strong> la razón por el total usando el punto $(\cdot)$ como signo de multiplicación.</div>
+      </div>
+      <div class="step">
+        <div class="step-num orange">3</div>
+        <div><strong>Calculo</strong> el resultado.</div>
+      </div>
+    </div>
+    <div class="example">
+      <div class="label">📌 Ejemplo: ¿Cuánto es el 30% de 200?</div>
+      <p><strong>Paso 1:</strong> $30\% = \dfrac{30}{100}$</p>
+      <p><strong>Paso 2:</strong> $\dfrac{30}{100} \cdot 200$</p>
+      <p><strong>Paso 3:</strong> $30 \cdot 200 \div 100 = 6000 \div 100 = 60$</p>
+      <p>✅ El 30% de 200 es <strong>60</strong>.</p>
+    </div>
+    <div class="callout orange">
+      <span class="icon">⚡</span>
+      <span><strong>Atajo útil:</strong> 10% de cualquier número = divide en 10. Ejemplo: 10% de 80 = 8. Entonces 30% = 3 × 8 = 24.</span>
+    </div>
+  </div>
+
+  <!-- Cómo encontrar el porcentaje que representa una parte -->
+  <div class="card blue">
+    <h2>🔎 ¿Qué porcentaje representa una parte?</h2>
+    <p>A veces me dicen la parte y el total, y debo encontrar qué porcentaje es:</p>
+    <div class="formula-box">
+      $$\text{Porcentaje} = \frac{\text{Parte}}{\text{Total}} \cdot 100$$
+    </div>
+    <div class="example">
+      <div class="label">📌 Ejemplo: En una clase de 100 alumnos, 45 son niñas. ¿Qué porcentaje son niñas?</div>
+      <p>$\dfrac{45}{100} \cdot 100 = 45\%$</p>
+      <p>✅ El <strong>45%</strong> de los alumnos son niñas.</p>
+    </div>
+    <div class="callout blue">
+      <span class="icon">🎯</span>
+      <span>Cuando el total es <strong>100</strong>, el porcentaje es simplemente el numerador de la razón. ¡Fácil!</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SECCIÓN 2: EJERCICIOS ===== -->
+<section id="s2">
+  <div class="section-badge green">Sección 2</div>
+  <div class="section-title green">✏️ Ejercicios: Practica y verifica</div>
+
+  <!-- EJ 1: Escribir razón y decimal -->
+  <div class="exercise">
+    <h3>Ejercicio 1 — Escribe la razón y el decimal</h3>
+    <p>Para cada porcentaje, escribe su representación como razón (con denominador 100) y como número decimal.</p>
+    <p style="font-size:.85rem; color:#64748b; margin-top:4px;">Ejemplo: 25% → Razón: 25/100 → Decimal: 0,25</p>
+
+    <div id="ej1-items"></div>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-check" onclick="checkEj1()">✅ Verificar</button>
+      <button class="btn btn-show" onclick="showEj1()">👁 Ver respuestas</button>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- EJ 2: Porcentaje de una cantidad -->
+  <div class="exercise orange">
+    <h3>Ejercicio 2 — Calcula el porcentaje de una cantidad</h3>
+    <p>Calcula el resultado de cada operación. Recuerda: $\dfrac{a}{100} \cdot \text{Total}$</p>
+    <div id="ej2-items"></div>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-check" onclick="checkEj2()">✅ Verificar</button>
+      <button class="btn btn-show" onclick="showEj2()">👁 Ver respuestas</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- EJ 3: Qué porcentaje es -->
+  <div class="exercise">
+    <h3>Ejercicio 3 — ¿Qué porcentaje representa?</h3>
+    <p>Escribe el porcentaje que representa la parte respecto del total (siempre denominador 100).</p>
+    <div id="ej3-items"></div>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-check" onclick="checkEj3()">✅ Verificar</button>
+      <button class="btn btn-show" onclick="showEj3()">👁 Ver respuestas</button>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- EJ 4: Verdadero o falso -->
+  <div class="exercise orange">
+    <h3>Ejercicio 4 — Verdadero o Falso</h3>
+    <p>Lee cada afirmación y elige si es verdadera (V) o falsa (F).</p>
+    <div id="ej4-items"></div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-check" onclick="checkEj4()">✅ Verificar</button>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- EJ 5: Completa la tabla -->
+  <div class="exercise">
+    <h3>Ejercicio 5 — Completa la tabla de conversiones</h3>
+    <p>Completa los espacios en blanco con el valor correcto.</p>
+    <div id="ej5-table"></div>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-check" onclick="checkEj5()">✅ Verificar</button>
+      <button class="btn btn-show" onclick="showEj5()">👁 Ver respuestas</button>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+</section>
+
+<!-- ===== SECCIÓN 3: PROBLEMAS ===== -->
+<section id="s3">
+  <div class="section-badge orange">Sección 3</div>
+  <div class="section-title orange">🔍 Resolución de Problemas</div>
+
+  <div class="callout yellow" style="margin-bottom:20px;">
+    <span class="icon">📋</span>
+    <div>
+      <strong>Pasos para resolver un problema de porcentaje:</strong>
+      <ol style="margin-top:6px; padding-left:18px; font-size:.95rem; line-height:1.8;">
+        <li><strong>Leo</strong> el problema con atención.</li>
+        <li><strong>Identifico los datos</strong>: ¿cuál es el total? ¿cuál es el porcentaje o la parte?</li>
+        <li><strong>Escribo la operación</strong> usando la fórmula.</li>
+        <li><strong>Calculo</strong> el resultado.</li>
+        <li><strong>Respondo</strong> con una oración completa.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Problema 1 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <h3>Problema 1 🛍️ — La oferta en la tienda</h3>
+      <p>En una tienda, una polera cuesta $4.000. Hoy tiene un descuento del <strong>25%</strong>. ¿Cuánto dinero se ahorra quien compra la polera?</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-field">
+        <label>📌 Dato: Precio total</label>
+        <textarea placeholder="Escribe el total aquí..." id="p1-total"></textarea>
+      </div>
+      <div class="solution-field">
+        <label>📌 Dato: Porcentaje de descuento</label>
+        <textarea placeholder="Escribe el % aquí..." id="p1-pct"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>🧮 Desarrollo (escribe la operación con la fórmula)</label>
+        <textarea rows="3" placeholder="Ejemplo: (25/100) · 4000 = ..." id="p1-dev"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>✅ Respuesta completa</label>
+        <textarea placeholder="Quien compra la polera se ahorra $..." id="p1-resp"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-orange" onclick="toggleReveal('rev1')">🔓 Ver solución completa</button>
+    <div class="reveal-answer" id="rev1">
+      <h4>✅ Solución:</h4>
+      <p><strong>Datos:</strong> Precio total = $4.000 · Descuento = 25%</p>
+      <p><strong>Operación:</strong></p>
+      <p>$\dfrac{25}{100} \cdot 4.000 = 25 \cdot 4.000 \div 100 = 100.000 \div 100 = 1.000$</p>
+      <p><strong>Respuesta:</strong> Quien compra la polera se ahorra <strong>$1.000</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Problema 2 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <h3>Problema 2 📚 — La biblioteca de Belén</h3>
+      <p>Belén trabaja en una feria del libro. La librería tiene <strong>100 libros en total</strong>: 28 son de Ciencia Ficción, 35 son de Drama, 20 son de Suspenso y 17 son Infantiles. Expresa como porcentaje la cantidad de libros de cada género.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-field">
+        <label>📌 Dato: Total de libros</label>
+        <textarea placeholder="Total = ..." id="p2-total"></textarea>
+      </div>
+      <div class="solution-field">
+        <label>📌 Géneros y cantidades</label>
+        <textarea placeholder="CF: 28, Drama: 35, ..." id="p2-datos"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>🧮 Desarrollo: Calcula el porcentaje de cada género</label>
+        <textarea rows="5" placeholder="CF: (28/100)·100 = 28% ..." id="p2-dev"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>✅ Respuesta completa</label>
+        <textarea placeholder="Ciencia Ficción: ...% | Drama: ...% ..." id="p2-resp"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-orange" onclick="toggleReveal('rev2')">🔓 Ver solución completa</button>
+    <div class="reveal-answer" id="rev2">
+      <h4>✅ Solución:</h4>
+      <p><strong>Datos:</strong> Total = 100 libros</p>
+      <p>Como el total es 100, el porcentaje de cada género es directamente su cantidad:</p>
+      <p>$\text{Ciencia Ficción} = \dfrac{28}{100} \cdot 100 = 28\%$</p>
+      <p>$\text{Drama} = \dfrac{35}{100} \cdot 100 = 35\%$</p>
+      <p>$\text{Suspenso} = \dfrac{20}{100} \cdot 100 = 20\%$</p>
+      <p>$\text{Infantil} = \dfrac{17}{100} \cdot 100 = 17\%$</p>
+      <p><strong>Verificación:</strong> $28 + 35 + 20 + 17 = 100\%$ ✅</p>
+    </div>
+  </div>
+
+  <!-- Problema 3 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <h3>Problema 3 🏃 — El desafío deportivo</h3>
+      <p>Pablo recorrió el <strong>35%</strong> de una carretera de 100 km. Juan recorrió el <strong>55%</strong> de la misma carretera. ¿Cuántos kilómetros más recorrió Juan que Pablo?</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-field">
+        <label>📌 Dato: Distancia total</label>
+        <textarea placeholder="Total = ..." id="p3-total"></textarea>
+      </div>
+      <div class="solution-field">
+        <label>📌 Porcentajes de cada uno</label>
+        <textarea placeholder="Pablo: ...% Juan: ...%" id="p3-pct"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>🧮 Desarrollo</label>
+        <textarea rows="4" placeholder="Distancia Pablo = ... &#10;Distancia Juan = ... &#10;Diferencia = ..." id="p3-dev"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>✅ Respuesta completa</label>
+        <textarea placeholder="Juan recorrió ... km más que Pablo." id="p3-resp"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-orange" onclick="toggleReveal('rev3')">🔓 Ver solución completa</button>
+    <div class="reveal-answer" id="rev3">
+      <h4>✅ Solución:</h4>
+      <p><strong>Datos:</strong> Total = 100 km · Pablo = 35% · Juan = 55%</p>
+      <p>$\text{Pablo} = \dfrac{35}{100} \cdot 100 = 35 \text{ km}$</p>
+      <p>$\text{Juan} = \dfrac{55}{100} \cdot 100 = 55 \text{ km}$</p>
+      <p>$\text{Diferencia} = 55 - 35 = 20 \text{ km}$</p>
+      <p><strong>Respuesta:</strong> Juan recorrió <strong>20 km más</strong> que Pablo. ✅</p>
+    </div>
+  </div>
+
+  <!-- Problema 4 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <h3>Problema 4 💰 — El aumento de sueldo</h3>
+      <p>La mamá de Tomás gana $500.000 al mes. Le avisaron que le aumentarán el sueldo en un <strong>10%</strong>. ¿Cuánto ganará después del aumento?</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-field">
+        <label>📌 Dato: Sueldo actual</label>
+        <textarea placeholder="Sueldo = $..." id="p4-total"></textarea>
+      </div>
+      <div class="solution-field">
+        <label>📌 Dato: Porcentaje de aumento</label>
+        <textarea placeholder="Aumento = ...%" id="p4-pct"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>🧮 Desarrollo</label>
+        <textarea rows="4" placeholder="Aumento en $: ... &#10;Nuevo sueldo: sueldo + aumento = ..." id="p4-dev"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>✅ Respuesta completa</label>
+        <textarea placeholder="Después del aumento, la mamá de Tomás ganará $..." id="p4-resp"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-orange" onclick="toggleReveal('rev4')">🔓 Ver solución completa</button>
+    <div class="reveal-answer" id="rev4">
+      <h4>✅ Solución:</h4>
+      <p><strong>Datos:</strong> Sueldo = $500.000 · Aumento = 10%</p>
+      <p>$\text{Aumento en } \$ = \dfrac{10}{100} \cdot 500.000 = 10 \cdot 500.000 \div 100 = 50.000$</p>
+      <p>$\text{Nuevo sueldo} = 500.000 + 50.000 = 550.000$</p>
+      <p><strong>Respuesta:</strong> Después del aumento, la mamá de Tomás ganará <strong>$550.000</strong>. ✅</p>
+      <div class="callout blue" style="margin-top:10px;">
+        <span class="icon">⚡</span>
+        <span><strong>Atajo:</strong> 10% de cualquier número es dividir en 10. $500.000 \div 10 = 50.000$.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problema 5 -->
+  <div class="problem-card">
+    <div class="problem-header">
+      <h3>Problema 5 🍎 — Las frutas del mercado</h3>
+      <p>En el mercado hay 100 frutas: 40 son manzanas, 30 son naranjas, 20 son plátanos y 10 son peras. Si se vende el <strong>50%</strong> de las manzanas, ¿cuántas manzanas quedaron?</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-field">
+        <label>📌 Datos relevantes</label>
+        <textarea placeholder="Manzanas totales = ..." id="p5-datos"></textarea>
+      </div>
+      <div class="solution-field">
+        <label>📌 ¿Qué se vende?</label>
+        <textarea placeholder="Se vende el ...% de las manzanas" id="p5-pct"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>🧮 Desarrollo</label>
+        <textarea rows="3" placeholder="Manzanas vendidas = ... &#10;Manzanas que quedan = ..." id="p5-dev"></textarea>
+      </div>
+      <div class="solution-field full">
+        <label>✅ Respuesta completa</label>
+        <textarea placeholder="Quedaron ... manzanas." id="p5-resp"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-orange" onclick="toggleReveal('rev5')">🔓 Ver solución completa</button>
+    <div class="reveal-answer" id="rev5">
+      <h4>✅ Solución:</h4>
+      <p><strong>Datos:</strong> Manzanas = 40 · Se vende el 50%</p>
+      <p>$\text{Manzanas vendidas} = \dfrac{50}{100} \cdot 40 = 50 \cdot 40 \div 100 = 2.000 \div 100 = 20$</p>
+      <p>$\text{Manzanas que quedan} = 40 - 20 = 20$</p>
+      <p><strong>Respuesta:</strong> Quedaron <strong>20 manzanas</strong>. ✅</p>
+      <div class="callout green" style="margin-top:10px;">
+        <span class="icon">💡</span>
+        <span>50% = la mitad. La mitad de 40 es 20. ¡Siempre puedes usar los atajos!</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<script>
+// ====== NAVIGATION ======
+const sections = document.querySelectorAll('section');
+const navBtns = document.querySelectorAll('nav button');
+
+function showSection(idx, btn) {
+  sections.forEach(s => s.classList.remove('active'));
+  navBtns.forEach(b => b.classList.remove('active'));
+  sections[idx].classList.add('active');
+  btn.classList.add('active');
+  // Re-render KaTeX
+  if (window.renderMathInElement) {
+    renderMathInElement(sections[idx], {
+      delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+      throwOnError: false
+    });
+  }
+}
+
+// ====== GRIDS ======
+function buildGrid(id, filled, color) {
+  const g = document.getElementById(id);
+  if (!g) return;
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement('div');
+    c.className = 'cell' + (i < filled ? ' filled-' + color : '');
+    g.appendChild(c);
+  }
+}
+buildGrid('grid25', 25, 'purple');
+buildGrid('grid50', 50, 'green');
+
+// ====== EJ 1 ======
+const ej1Data = [
+  { pct: 10, razon: '10/100', decimal: '0,10' },
+  { pct: 45, razon: '45/100', decimal: '0,45' },
+  { pct: 70, razon: '70/100', decimal: '0,70' },
+  { pct: 5,  razon: '5/100',  decimal: '0,05' },
+  { pct: 90, razon: '90/100', decimal: '0,90' },
+];
+const ej1El = document.getElementById('ej1-items');
+ej1Data.forEach((d, i) => {
+  ej1El.innerHTML += `
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:10px 0;">
+      <span style="font-weight:800; min-width:50px;">${d.pct}%</span>
+      <div class="answer-field"><label>Razón</label><input id="e1r${i}" placeholder="__ / 100"></div>
+      <div class="answer-field"><label>Decimal</label><input id="e1d${i}" placeholder="0,__"></div>
+    </div>`;
+});
+
+function normalize(s) { return s.trim().replace(/\s/g,'').replace(',','.').toLowerCase(); }
+
+function checkEj1() {
+  let ok = 0;
+  ej1Data.forEach((d, i) => {
+    const ri = document.getElementById('e1r'+i);
+    const di = document.getElementById('e1d'+i);
+    const rc = normalize(ri.value).includes(d.pct.toString());
+    const dc = normalize(di.value) === normalize(d.decimal);
+    ri.className = 'answer-field input ' + (rc ? 'correct' : 'wrong');
+    di.className = 'answer-field input ' + (dc ? 'correct' : 'wrong');
+    if (rc && dc) ok++;
+  });
+  const fb = document.getElementById('fb1');
+  fb.className = 'feedback show ' + (ok === ej1Data.length ? 'ok' : 'bad');
+  fb.textContent = ok === ej1Data.length ? `¡Perfecto! Todas correctas 🎉` : `${ok} de ${ej1Data.length} correctas. ¡Revisa las marcadas en rojo!`;
+}
+function showEj1() {
+  ej1Data.forEach((d, i) => {
+    document.getElementById('e1r'+i).value = d.razon;
+    document.getElementById('e1d'+i).value = d.decimal;
+  });
+}
+
+// ====== EJ 2 ======
+const ej2Data = [
+  { q: '20% de 100', ans: 20 },
+  { q: '50% de 80',  ans: 40 },
+  { q: '10% de 300', ans: 30 },
+  { q: '75% de 100', ans: 75 },
+  { q: '35% de 100', ans: 35 },
+  { q: '25% de 200', ans: 50 },
+];
+const ej2El = document.getElementById('ej2-items');
+ej2Data.forEach((d, i) => {
+  ej2El.innerHTML += `
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:10px 0;">
+      <span style="font-weight:700; min-width:160px;">$\\dfrac{${d.q.split('%')[0]}}{100} \\cdot ${d.q.split('de ')[1]}$ =</span>
+      <div class="answer-field"><label>Resultado</label><input id="e2a${i}" placeholder="?"></div>
+    </div>`;
+});
+
+function checkEj2() {
+  let ok = 0;
+  ej2Data.forEach((d, i) => {
+    const inp = document.getElementById('e2a'+i);
+    const val = parseFloat(inp.value.replace(',','.'));
+    const correct = Math.abs(val - d.ans) < 0.01;
+    inp.className = 'answer-field input ' + (correct ? 'correct' : 'wrong');
+    if (correct) ok++;
+  });
+  const fb = document.getElementById('fb2');
+  fb.className = 'feedback show ' + (ok === ej2Data.length ? 'ok' : 'bad');
+  fb.textContent = ok === ej2Data.length ? `¡Excelente! Todas correctas 🎉` : `${ok} de ${ej2Data.length} correctas.`;
+}
+function showEj2() {
+  ej2Data.forEach((d, i) => { document.getElementById('e2a'+i).value = d.ans; });
+}
+
+// ====== EJ 3 ======
+const ej3Data = [
+  { q: '28 de cada 100 libros son de Ciencia Ficción', ans: 28 },
+  { q: '17 de cada 100 personas eligieron el color rojo', ans: 17 },
+  { q: '63 de cada 100 alumnos aprobaron el examen', ans: 63 },
+  { q: '9 de cada 100 manzanas estaban dañadas', ans: 9 },
+];
+const ej3El = document.getElementById('ej3-items');
+ej3Data.forEach((d, i) => {
+  ej3El.innerHTML += `
+    <div style="margin:12px 0;">
+      <p style="font-weight:600;">${i+1}. "${d.q}"</p>
+      <div class="answer-field" style="margin-top:8px;"><label>Porcentaje (%)</label><input id="e3a${i}" placeholder="?%"></div>
+    </div>`;
+});
+function checkEj3() {
+  let ok = 0;
+  ej3Data.forEach((d, i) => {
+    const inp = document.getElementById('e3a'+i);
+    const val = parseFloat(inp.value.replace('%','').replace(',','.'));
+    const correct = Math.abs(val - d.ans) < 0.1;
+    inp.className = 'answer-field input ' + (correct ? 'correct' : 'wrong');
+    if (correct) ok++;
+  });
+  const fb = document.getElementById('fb3');
+  fb.className = 'feedback show ' + (ok === ej3Data.length ? 'ok' : 'bad');
+  fb.textContent = ok === ej3Data.length ? `¡Increíble! Todas correctas 🎉` : `${ok} de ${ej3Data.length} correctas.`;
+}
+function showEj3() {
+  ej3Data.forEach((d, i) => { document.getElementById('e3a'+i).value = d.ans + '%'; });
+}
+
+// ====== EJ 4 VF ======
+const ej4Data = [
+  { q: '25% de descuento es mayor que 50% de descuento en la misma polera.', ans: 'F' },
+  { q: 'Aumentar el 50% del sueldo es menor que aumentar el 75% del mismo sueldo.', ans: 'V' },
+  { q: 'El 100% de cualquier cantidad es igual al total.', ans: 'V' },
+  { q: '0,35 es el decimal equivalente a 35%.', ans: 'V' },
+  { q: '$\\dfrac{75}{100}$ representa el 57%.', ans: 'F' },
+];
+const ej4El = document.getElementById('ej4-items');
+ej4Data.forEach((d, i) => {
+  ej4El.innerHTML += `
+    <div style="margin:14px 0; padding:12px; background:#f8fafc; border-radius:10px;">
+      <p style="font-weight:600; margin-bottom:8px;">${i+1}. ${d.q}</p>
+      <div style="display:flex; gap:10px;">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700;">
+          <input type="radio" name="vf${i}" value="V" id="vf${i}V"> Verdadero
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700;">
+          <input type="radio" name="vf${i}" value="F" id="vf${i}F"> Falso
+        </label>
+      </div>
+      <div id="vf${i}fb" style="margin-top:6px; font-weight:700; display:none;"></div>
+    </div>`;
+});
+function checkEj4() {
+  let ok = 0;
+  ej4Data.forEach((d, i) => {
+    const sel = document.querySelector(`input[name="vf${i}"]:checked`);
+    const fb = document.getElementById('vf'+i+'fb');
+    fb.style.display = 'block';
+    if (!sel) { fb.textContent = '⚠️ Sin respuesta'; fb.style.color = '#64748b'; return; }
+    if (sel.value === d.ans) {
+      fb.textContent = '✅ ¡Correcto!'; fb.style.color = '#16a34a'; ok++;
+    } else {
+      fb.textContent = `❌ Incorrecto. La respuesta es: ${d.ans === 'V' ? 'Verdadero' : 'Falso'}.`; fb.style.color = '#dc2626';
+    }
+  });
+  const fb4 = document.getElementById('fb4');
+  fb4.className = 'feedback show ' + (ok === ej4Data.length ? 'ok' : 'bad');
+  fb4.textContent = `${ok} de ${ej4Data.length} correctas.`;
+}
+
+// ====== EJ 5 tabla ======
+const ej5Rows = [
+  { pct: '15%', razon: '15/100', decimal: '0,15', hidden: 'decimal' },
+  { pct: '60%', razon: '', decimal: '0,60', hidden: 'razon' },
+  { pct: '',    razon: '80/100', decimal: '0,80', hidden: 'pct' },
+  { pct: '42%', razon: '42/100', decimal: '',    hidden: 'decimal' },
+  { pct: '',    razon: '5/100',  decimal: '0,05', hidden: 'pct' },
+];
+const ej5El = document.getElementById('ej5-table');
+let tableHTML = `<table><thead><tr><th>Porcentaje</th><th>Razón</th><th>Decimal</th></tr></thead><tbody>`;
+ej5Rows.forEach((r, i) => {
+  tableHTML += '<tr>';
+  ['pct','razon','decimal'].forEach(col => {
+    if (r.hidden === col) {
+      tableHTML += `<td><input id="e5_${i}_${col}" style="width:100%;font-family:Nunito;font-weight:700;padding:6px;border:2px solid #cbd5e1;border-radius:6px;" placeholder="?"></td>`;
+    } else {
+      tableHTML += `<td style="font-weight:700;">${r[col]}</td>`;
+    }
+  });
+  tableHTML += '</tr>';
+});
+tableHTML += '</tbody></table>';
+ej5El.innerHTML = tableHTML;
+
+const ej5Answers = { pct: ['15%','60%','80%','42%','5%'], razon: ['15/100','60/100','80/100','42/100','5/100'], decimal: ['0,15','0,60','0,80','0,42','0,05'] };
+
+function checkEj5() {
+  let ok = 0, total = 0;
+  ej5Rows.forEach((r, i) => {
+    const col = r.hidden;
+    const inp = document.getElementById(`e5_${i}_${col}`);
+    if (!inp) return;
+    total++;
+    const correct = normalize(inp.value).includes(normalize(ej5Answers[col][i]).replace('%','').replace('/100',''));
+    inp.style.borderColor = correct ? '#16a34a' : '#dc2626';
+    inp.style.background = correct ? '#dcfce7' : '#fee2e2';
+    if (correct) ok++;
+  });
+  const fb = document.getElementById('fb5');
+  fb.className = 'feedback show ' + (ok === total ? 'ok' : 'bad');
+  fb.textContent = ok === total ? `¡Tabla completa correctamente! 🎉` : `${ok} de ${total} correctas.`;
+}
+function showEj5() {
+  ej5Rows.forEach((r, i) => {
+    const col = r.hidden;
+    const inp = document.getElementById(`e5_${i}_${col}`);
+    if (inp) inp.value = ej5Answers[col][i];
+  });
+}
+
+// ====== REVEAL ======
+function toggleReveal(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  if (window.renderMathInElement) {
+    renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false });
+  }
+}
+
+// Re-render on load
+window.addEventListener('load', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false });
+  }
+  buildGrid('grid25', 25, 'purple');
+  buildGrid('grid50', 50, 'green');
+});
+</script>
+</body>
+</html>
